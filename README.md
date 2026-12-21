@@ -66,3 +66,25 @@ src/
 ## Próxima etapa técnica
 
 Quando a interface estiver aprovada, o próximo passo é substituir `src/data/records.js` por chamadas a uma API de backend. A autenticação, regras de acesso por usuário/CNPJ e credenciais das cinco fontes devem ficar no backend, nunca no GitHub Pages.
+
+## KPIs da visão geral
+
+O painel consolida indicadores diretamente dos registros carregados em `src/data/records.js`. Fórmulas usadas nesta versão:
+
+- **Valor esperado:** soma de `expected`.
+- **Valor identificado:** soma de `found`, incluindo correspondências parciais.
+- **Cobertura financeira:** valor identificado ÷ valor esperado. Não significa que todos os lançamentos estejam concluídos.
+- **Conciliações concluídas:** quantidade de registros com `status === "done"` ÷ quantidade total.
+- **Saldo não identificado:** soma de `max(expected - found, 0)`.
+- **Divergências em aberto:** saldo não identificado dos registros classificados como exceção.
+- **Taxa de pendências / exceções:** quantidade de registros pendentes ou em exceção ÷ quantidade total.
+- **Ticket médio esperado:** valor esperado ÷ quantidade de lançamentos.
+
+A taxa de conciliação automática, o tempo médio de resolução e o envelhecimento das exceções não são exibidos como KPIs nesta etapa. Para calculá-los com precisão, o modelo precisará registrar o método de correspondência e datas/eventos de abertura, tentativa, revisão e resolução.
+
+Referências consultadas para seleção dos indicadores:
+
+- J.P. Morgan, *Performance Measurement in Treasury*: https://www.jpmorgan.com/content/dam/jpm/commercial-banking/insights/corporate-treasury-consulting/804632_Performance-Measurement-In-Treasury_ADA.pdf
+- HighRadius, *23 KPIs for Shared Services*: https://www.highradius.com/resources/ebooks/23-kpis-for-shared-services-from-process-manager-to-strategic-leader/
+- Billtrust, *Measuring Cash Flow Performance across AR Functions*: https://www.billtrust.com/resources/blog/accounts-receivable-performance-targets-by-function
+- ReconFlow, *Reconciliation KPIs for finance and payment teams*: https://www.thereconflow.com/guides/reconciliation-kpis/
