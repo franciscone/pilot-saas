@@ -83,9 +83,9 @@ export default function Login({ onLogin }) {
             <div className="login-demo-credentials"><span>Usuário <b>teste</b></span><span>Senha <b>teste</b></span></div>
           </div>
           <p className="login-form-foot">Ao entrar, você acessa um ambiente com dados demonstrativos.</p>
+          <footer className="login-page-footer">© 2026 Concilia</footer>
         </div>
       </section>
-      <footer className="login-page-footer">© {new Date().getFullYear()} Concilia · Protótipo de produto</footer>
     </main>
   );
 }

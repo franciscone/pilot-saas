@@ -255,7 +255,7 @@ export default function App() {
             <Preferences onToast={setToast} />
           ) : null}
 
-          <div className="footer">CONCILIA · MÓDULO DE CONCILIAÇÃO · Dados demonstrativos.</div>
+          <div className="footer">© 2026 Concilia</div>
         </main>
       </div>
       <MobileNavigation currentPage={currentPage} onNavigate={navigateTo} />

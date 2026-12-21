@@ -40,7 +40,6 @@ export function Sidebar({ currentPage, onNavigate }) {
       ))}
       <div className="nav-caption" style={{ marginTop: 23 }}>CONFIGURAÇÃO</div>
       {configurationLinks.map((item) => <NavLink key={item.label} {...item} active={item.page === currentPage} onClick={() => onNavigate(item.page)} />)}
-      <div className="sidebar-bottom">Concilia · React 0.2<br />Módulo de conciliação ativo</div>
     </aside>
   );
 }
