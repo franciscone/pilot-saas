@@ -40,6 +40,17 @@ O `vite.config.js` identifica automaticamente o nome do repositório no GitHub A
 
 ```text
 src/
+├── features/
+│   └── preferences/
+│       ├── domain/
+│       │   └── preferencesConfig.js
+│       ├── application/
+│       │   └── usePreferences.js
+│       ├── infrastructure/
+│       │   └── preferencesStorage.js
+│       └── ui/
+│           ├── Preferences.jsx
+│           └── preferences.css
 ├── components/
 │   ├── AutomationStrip.jsx
 │   ├── Companies.jsx
@@ -102,9 +113,14 @@ A interface inclui as telas demonstrativas **Empresas** e **Preferências**.
 - Login inicial demonstrativo: usuário `teste`, senha `teste`; a sessão permanece ativa na aba do navegador até sair ou fechar a sessão.
 - Desempenho por fonte: tabela no desktop e cartões responsivos em telas estreitas.
 
-Os cadastros e preferências destas telas são locais e temporários. O login também é apenas uma barreira visual demonstrativa: as credenciais estão no código público do frontend e podem ser descobertas ou contornadas. GitHub Pages não oferece autenticação de servidor. Antes de usar dados reais ou abrir acesso a clientes, será necessário implementar autenticação no backend, autorização por usuário/CNPJ e armazenamento seguro. Não inserir senhas reais, tokens ou dados bancários completos nesta versão.
+Os cadastros são demonstrativos e locais; as preferências salvas ficam armazenadas no navegador atual. O login também é apenas uma barreira visual demonstrativa: as credenciais estão no código público do frontend e podem ser descobertas ou contornadas. GitHub Pages não oferece autenticação de servidor. Antes de usar dados reais ou abrir acesso a clientes, será necessário implementar autenticação no backend, autorização por usuário/CNPJ e armazenamento seguro. Não inserir senhas reais, tokens ou dados bancários completos nesta versão.
 
 
 ## Relatórios exportáveis
 
 A área Relatórios disponibiliza arquivos CSV compatíveis com Excel: resumo gerencial, lançamentos detalhados, pendências e divergências, desempenho por fonte e consolidado diário. Os filtros de período e origem são aplicados aos arquivos exportados. Os relatórios usam os registros demonstrativos presentes no frontend; não incluem trilha de auditoria com usuário/data porque esses eventos ainda não são armazenados.
+
+
+### Preferências
+
+A área de Preferências está organizada por responsabilidade em `src/features/preferences`: regras e configuração padrão em `domain`, fluxo de alteração e salvamento em `application`, persistência local isolada em `infrastructure` e interface em `ui`. As alterações salvas são armazenadas apenas no navegador atual (`localStorage`); a aplicação real por usuário e a sincronização entre dispositivos dependem do backend.

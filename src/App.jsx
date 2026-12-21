@@ -12,7 +12,7 @@ import DetailDialog from './components/DetailDialog';
 import OverviewDashboard from './components/OverviewDashboard';
 import Companies from './components/Companies';
 import Reports from './components/Reports';
-import Preferences from './components/Preferences';
+import Preferences from './features/preferences/ui/Preferences';
 import Login from './components/Login';
 import { initialRecords } from './data/records';
 import { formatDateTime, getTotals, isException } from './utils/format';
