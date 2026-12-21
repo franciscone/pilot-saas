@@ -1,0 +1,21 @@
+/* Ajustes específicos da primeira migração para React. */
+.metric-value.good-value { color: var(--green); }
+.metric-value.bad-value { color: var(--red); }
+.detail-emphasis { color: #4d5969; }
+.detail-explanation p { margin: 7px 0 0; }
+.detail-explanation p:first-of-type { margin-top: 7px; }
+.exception-difference { color: var(--red); }
+.all-transactions-card { padding: 0 14px 10px; }
+.pipeline-fragment { display: inline-flex; align-items: center; gap: 7px; }
+
+/* O layout precisa poder encolher sem criar overflow horizontal. */
+html { min-width: 320px; }
+body { min-width: 320px; }
+.main, .workspace, .days, .right-column { min-width: 0; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+
+@media (max-width: 760px) {
+  .all-transactions-card { padding: 0 10px 10px; }
+  .section-top { min-width: 0; }
+  .result-count { overflow-wrap: anywhere; }
+}
