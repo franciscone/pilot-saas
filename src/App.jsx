@@ -9,6 +9,7 @@ import ExceptionsList from './components/ExceptionsList';
 import { AllTransactionsTable } from './components/TransactionsTable';
 import { SidePanel } from './components/SidePanel';
 import DetailDialog from './components/DetailDialog';
+import OverviewDashboard from './components/OverviewDashboard';
 import { initialRecords } from './data/records';
 import { formatDateTime, getTotals, isException } from './utils/format';
 
@@ -48,6 +49,7 @@ function exportCsv(records) {
 
 export default function App() {
   const [records, setRecords] = useState(initialRecords);
+  const [currentPage, setCurrentPage] = useState('overview');
   const [tab, setTab] = useState('calendar');
   const [company, setCompany] = useState('MEI MEI CULINÁRIA ASIÁTICA · 12.345.678/0001-90');
   const [sourceDraft, setSourceDraft] = useState('all');
@@ -127,6 +129,11 @@ export default function App() {
   };
 
   const openDetails = (recordId) => setSelectedRecordId(recordId);
+  const navigateTo = (nextPage, nextTab = 'calendar') => {
+    setCurrentPage(nextPage);
+    if (nextPage === 'conciliation') setTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const closeDetails = () => setSelectedRecordId(null);
 
   const markReviewed = (recordId) => {
@@ -149,68 +156,90 @@ export default function App() {
     <div className="app">
       <Header />
       <div className="layout">
-        <Sidebar />
+        <Sidebar currentPage={currentPage} onNavigate={navigateTo} />
         <main className="main">
-          <div className="page-head">
-            <div>
-              <div className="eyebrow">FINANCEIRO &nbsp; / &nbsp; CONCILIAÇÃO</div>
-              <h1>Conciliação</h1>
-              <p className="subtitle">Visualize a conciliação por data e acompanhe os lançamentos do período.</p>
-            </div>
-            <div className="head-actions">
-              <button className="btn" type="button" onClick={() => exportCsv(visibleRecords)}><span>↓</span> Exportar dados</button>
-              <button className="btn primary" type="button" onClick={simulateSync}><span>↻</span> Sincronizar agora</button>
-            </div>
-          </div>
+          {currentPage === 'overview' ? (
+            <>
+              <div className="page-head overview-page-head">
+                <div>
+                  <div className="eyebrow">WORKSPACE &nbsp; / &nbsp; VISÃO GERAL</div>
+                  <h1>Visão geral</h1>
+                  <p className="subtitle">Acompanhe os principais indicadores e a operação do módulo de conciliação.</p>
+                </div>
+              </div>
+              <OverviewDashboard
+                records={records}
+                lastSync={lastSync}
+                activity={activity}
+                onOpenReconciliation={() => navigateTo('conciliation', 'calendar')}
+                onOpenExceptions={() => navigateTo('conciliation', 'exceptions')}
+                onExport={() => exportCsv(records)}
+              />
+            </>
+          ) : (
+            <>
+              <div className="page-head">
+                <div>
+                  <div className="eyebrow">FINANCEIRO &nbsp; / &nbsp; CONCILIAÇÃO</div>
+                  <h1>Conciliação</h1>
+                  <p className="subtitle">Visualize a conciliação por data e acompanhe os lançamentos do período.</p>
+                </div>
+                <div className="head-actions">
+                  <button className="btn" type="button" onClick={() => exportCsv(visibleRecords)}><span>↓</span> Exportar dados</button>
+                  <button className="btn primary" type="button" onClick={simulateSync}><span>↻</span> Sincronizar agora</button>
+                </div>
+              </div>
 
-          <AutomationStrip lastSync={lastSync} onSync={simulateSync} />
+              <AutomationStrip lastSync={lastSync} onSync={simulateSync} />
 
-          <FilterBar
-            company={company}
-            onCompanyChange={setCompany}
-            source={sourceDraft}
-            onSourceChange={setSourceDraft}
-            status={statusDraft}
-            onStatusChange={setStatusDraft}
-            onApply={applyFilters}
-            onReset={resetFilters}
-          />
+              <FilterBar
+                company={company}
+                onCompanyChange={setCompany}
+                source={sourceDraft}
+                onSourceChange={setSourceDraft}
+                status={statusDraft}
+                onStatusChange={setStatusDraft}
+                onApply={applyFilters}
+                onReset={resetFilters}
+              />
 
-          <Metrics totals={totals} pendingCount={pendingRecords.length} />
+              <Metrics totals={totals} pendingCount={pendingRecords.length} />
 
-          <div className="section-top">
-            <div className="tabs" role="tablist" aria-label="Visualizações da conciliação">
-              <button className={`tab ${tab === 'calendar' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'calendar'} onClick={() => setTab('calendar')}>Calendário</button>
-              <button className={`tab ${tab === 'exceptions' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'exceptions'} onClick={() => setTab('exceptions')}>
-                Exceções {pendingRecords.length > 0 && <span>({pendingRecords.length})</span>}
-              </button>
-              <button className={`tab ${tab === 'all' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>Lançamentos</button>
-            </div>
-            <div className="result-count">{resultCount}</div>
-          </div>
+              <div className="section-top">
+                <div className="tabs" role="tablist" aria-label="Visualizações da conciliação">
+                  <button className={`tab ${tab === 'calendar' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'calendar'} onClick={() => setTab('calendar')}>Calendário</button>
+                  <button className={`tab ${tab === 'exceptions' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'exceptions'} onClick={() => setTab('exceptions')}>
+                    Exceções {pendingRecords.length > 0 && <span>({pendingRecords.length})</span>}
+                  </button>
+                  <button className={`tab ${tab === 'all' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>Lançamentos</button>
+                </div>
+                <div className="result-count">{resultCount}</div>
+              </div>
 
-          <div className="workspace">
-            <section className="days" aria-live="polite">
-              {tab === 'calendar' && (
-                <CalendarView
-                  records={visibleRecords}
-                  month={calendarMonth}
-                  selectedDate={selectedDate}
-                  onSelectDate={setSelectedDate}
-                  onChangeMonth={changeCalendarMonth}
-                  onDetails={openDetails}
-                />
-              )}
-              {tab === 'exceptions' && <ExceptionsList records={visibleRecords} onDetails={openDetails} />}
-              {tab === 'all' && <AllTransactionsTable records={visibleRecords} onDetails={openDetails} />}
-            </section>
-            <SidePanel activity={activity} />
-          </div>
+              <div className="workspace">
+                <section className="days" aria-live="polite">
+                  {tab === 'calendar' && (
+                    <CalendarView
+                      records={visibleRecords}
+                      month={calendarMonth}
+                      selectedDate={selectedDate}
+                      onSelectDate={setSelectedDate}
+                      onChangeMonth={changeCalendarMonth}
+                      onDetails={openDetails}
+                    />
+                  )}
+                  {tab === 'exceptions' && <ExceptionsList records={visibleRecords} onDetails={openDetails} />}
+                  {tab === 'all' && <AllTransactionsTable records={visibleRecords} onDetails={openDetails} />}
+                </section>
+                <SidePanel activity={activity} />
+              </div>
+            </>
+          )}
 
-          <div className="footer">CONCILIA · PROTÓTIPO DE PRODUTO · Todos os valores e registros apresentados são fictícios.</div>
+          <div className="footer">CONCILIA · MÓDULO DE CONCILIAÇÃO · Dados demonstrativos.</div>
         </main>
       </div>
-      <MobileNavigation />
+      <MobileNavigation currentPage={currentPage} onNavigate={navigateTo} />
       <DetailDialog record={selectedRecord} onClose={closeDetails} onMarkReviewed={markReviewed} />
       <div className={`toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>

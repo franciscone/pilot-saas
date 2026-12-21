@@ -1,59 +1,72 @@
 const workspaceLinks = [
-  ['⌂', 'Visão geral'],
-  ['⇄', 'Conciliação'],
-  ['▤', 'Movimentações'],
-  ['▧', 'Relatórios'],
+  { glyph: '⌂', label: 'Visão geral', page: 'overview' },
+  { glyph: '⇄', label: 'Conciliação', page: 'conciliation' },
+  { glyph: '▤', label: 'Movimentações', disabled: true },
+  { glyph: '▧', label: 'Relatórios', disabled: true },
 ];
 
 const configurationLinks = [
-  ['▦', 'Empresas e contas'],
-  ['⚙', 'Preferências'],
+  { glyph: '▦', label: 'Empresas e contas', disabled: true },
+  { glyph: '⚙', label: 'Preferências', disabled: true },
 ];
 
-function NavLink({ glyph, label, active = false }) {
+function NavLink({ glyph, label, active = false, disabled = false, onClick }) {
   return (
-    <a
-      className={`nav-link${active ? ' active' : ''}`}
-      href="#"
-      onClick={(event) => event.preventDefault()}
+    <button
+      className={`nav-link${active ? ' active' : ''}${disabled ? ' nav-link-disabled' : ''}`}
+      type="button"
+      onClick={disabled ? undefined : onClick}
+      disabled={disabled}
       aria-current={active ? 'page' : undefined}
+      title={disabled ? 'Funcionalidade prevista para uma próxima etapa' : label}
     >
       <span className="glyph" aria-hidden="true">{glyph}</span>
-      {label}
-    </a>
+      <span>{label}</span>
+      {disabled && <small className="nav-upcoming">Em breve</small>}
+    </button>
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ currentPage, onNavigate }) {
   return (
     <aside className="sidebar">
       <div className="nav-caption">WORKSPACE</div>
-      {workspaceLinks.map(([glyph, label]) => (
-        <NavLink key={label} glyph={glyph} label={label} active={label === 'Conciliação'} />
+      {workspaceLinks.map((item) => (
+        <NavLink
+          key={item.label}
+          {...item}
+          active={item.page === currentPage}
+          onClick={() => onNavigate(item.page)}
+        />
       ))}
       <div className="nav-caption" style={{ marginTop: 23 }}>CONFIGURAÇÃO</div>
-      {configurationLinks.map(([glyph, label]) => (
-        <NavLink key={label} glyph={glyph} label={label} />
-      ))}
-      <div className="sidebar-bottom">Concilia · React 0.1<br />Dados demonstrativos</div>
+      {configurationLinks.map((item) => <NavLink key={item.label} {...item} />)}
+      <div className="sidebar-bottom">Concilia · React 0.2<br />Módulo de conciliação ativo</div>
     </aside>
   );
 }
 
-export function MobileNavigation() {
-  const links = [['⌂', 'Início'], ['⇄', 'Conciliação'], ['▤', 'Movimentos'], ['▧', 'Relatórios']];
+export function MobileNavigation({ currentPage, onNavigate }) {
+  const links = [
+    { glyph: '⌂', label: 'Início', page: 'overview' },
+    { glyph: '⇄', label: 'Conciliação', page: 'conciliation' },
+    { glyph: '▤', label: 'Movimentos', disabled: true },
+    { glyph: '▧', label: 'Relatórios', disabled: true },
+  ];
   return (
     <nav className="mobile-nav" aria-label="Navegação principal">
-      {links.map(([glyph, label]) => (
-        <a
-          key={label}
-          className={`mobile-nav-link${label === 'Conciliação' ? ' active' : ''}`}
-          href="#"
-          onClick={(event) => event.preventDefault()}
+      {links.map((item) => (
+        <button
+          key={item.label}
+          className={`mobile-nav-link${item.page === currentPage ? ' active' : ''}${item.disabled ? ' mobile-nav-link-disabled' : ''}`}
+          type="button"
+          onClick={item.disabled ? undefined : () => onNavigate(item.page)}
+          disabled={item.disabled}
+          title={item.disabled ? 'Funcionalidade prevista para uma próxima etapa' : item.label}
         >
-          <span aria-hidden="true">{glyph}</span>
-          <small>{label}</small>
-        </a>
+          <span aria-hidden="true">{item.glyph}</span>
+          <small>{item.label}</small>
+        </button>
       ))}
     </nav>
   );
