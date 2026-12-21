@@ -1,12 +1,11 @@
 const workspaceLinks = [
   { glyph: '⌂', label: 'Visão geral', page: 'overview' },
   { glyph: '⇄', label: 'Conciliação', page: 'conciliation' },
-  { glyph: '▤', label: 'Movimentações', disabled: true },
-  { glyph: '▧', label: 'Relatórios', disabled: true },
+  { glyph: '▧', label: 'Relatórios', page: 'reports' },
 ];
 
 const configurationLinks = [
-  { glyph: '▦', label: 'Empresas e contas', page: 'companies' },
+  { glyph: '▦', label: 'Empresas', page: 'companies' },
   { glyph: '⚙', label: 'Preferências', page: 'preferences' },
 ];
 
@@ -50,6 +49,7 @@ export function MobileNavigation({ currentPage, onNavigate }) {
   const links = [
     { glyph: '⌂', label: 'Início', page: 'overview' },
     { glyph: '⇄', label: 'Conciliação', page: 'conciliation' },
+    { glyph: '▧', label: 'Relatórios', page: 'reports' },
     { glyph: '▦', label: 'Empresas', page: 'companies' },
     { glyph: '⚙', label: 'Preferências', page: 'preferences' },
   ];

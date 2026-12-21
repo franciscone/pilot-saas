@@ -10,7 +10,8 @@ import { AllTransactionsTable } from './components/TransactionsTable';
 import { SidePanel } from './components/SidePanel';
 import DetailDialog from './components/DetailDialog';
 import OverviewDashboard from './components/OverviewDashboard';
-import CompaniesAccounts from './components/CompaniesAccounts';
+import Companies from './components/Companies';
+import Reports from './components/Reports';
 import Preferences from './components/Preferences';
 import Login from './components/Login';
 import { initialRecords } from './data/records';
@@ -246,8 +247,10 @@ export default function App() {
                 <SidePanel activity={activity} />
               </div>
             </>
+          ) : currentPage === 'reports' ? (
+            <Reports records={records} />
           ) : currentPage === 'companies' ? (
-            <CompaniesAccounts onToast={setToast} />
+            <Companies onToast={setToast} />
           ) : currentPage === 'preferences' ? (
             <Preferences onToast={setToast} />
           ) : null}

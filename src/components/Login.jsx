@@ -30,7 +30,7 @@ export default function Login({ onLogin }) {
           <div className="login-brand-copy">
             <span className="login-eyebrow"><i /> PLATAFORMA FINANCEIRA</span>
             <h1>Clareza para cada movimento.</h1>
-            <p>Uma visão organizada das suas conciliações, recebimentos e pontos de atenção.</p>
+            <p>Uma visão organizada das suas conciliações.</p>
           </div>
           <div className="login-orbit login-orbit-one" />
           <div className="login-orbit login-orbit-two" />

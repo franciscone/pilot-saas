@@ -1,6 +1,6 @@
 # Concilia — React + Vite
 
-Primeira migração da interface demonstrativa Concilia para React. O projeto mantém o layout atual, o calendário mensal, filtros, indicadores, exceções, lançamentos, detalhes, registro demonstrativo de revisão e exportação CSV.
+Primeira migração da interface demonstrativa Concilia para React. O projeto mantém o layout atual, o calendário mensal, filtros, indicadores, exceções, lançamentos, detalhes, registro demonstrativo de revisão, relatórios exportáveis e cadastro de empresas.
 
 > **Atenção:** os registros são fictícios. Nenhuma API está conectada. O frontend é público quando publicado no GitHub Pages; não coloque credenciais, tokens ou dados financeiros reais neste repositório.
 
@@ -42,7 +42,8 @@ O `vite.config.js` identifica automaticamente o nome do repositório no GitHub A
 src/
 ├── components/
 │   ├── AutomationStrip.jsx
-│   ├── CompaniesAccounts.jsx
+│   ├── Companies.jsx
+│   ├── Reports.jsx
 │   ├── CalendarView.jsx
 │   ├── DetailDialog.jsx
 │   ├── ExceptionsList.jsx
@@ -93,13 +94,17 @@ Referências consultadas para seleção dos indicadores:
 
 ## Configurações do workspace
 
-A interface inclui as telas demonstrativas **Empresas e contas** e **Preferências**.
+A interface inclui as telas demonstrativas **Empresas** e **Preferências**.
 
-- Empresas: cadastro e edição local dos estabelecimentos.
-- Contas financeiras: cadastro e edição de contas identificadas por instituição, empresa vinculada e últimos quatro dígitos.
-- Fontes de dados: lista Prater, Keeta, iFood, Getnet e Rede, identificadas como não configuradas até a integração real.
+- Empresas: cadastro e edição local dos estabelecimentos. Contas financeiras não fazem parte desta versão.
+- Fontes de dados utilizadas na conciliação: Prater, Keeta, iFood, Getnet e Rede. As integrações ainda não estão conectadas.
 - Preferências: idioma, fuso horário, moeda, formato de data, parâmetros demonstrativos de conciliação e notificações.
 - Login inicial demonstrativo: usuário `teste`, senha `teste`; a sessão permanece ativa na aba do navegador até sair ou fechar a sessão.
 - Desempenho por fonte: tabela no desktop e cartões responsivos em telas estreitas.
 
 Os cadastros e preferências destas telas são locais e temporários. O login também é apenas uma barreira visual demonstrativa: as credenciais estão no código público do frontend e podem ser descobertas ou contornadas. GitHub Pages não oferece autenticação de servidor. Antes de usar dados reais ou abrir acesso a clientes, será necessário implementar autenticação no backend, autorização por usuário/CNPJ e armazenamento seguro. Não inserir senhas reais, tokens ou dados bancários completos nesta versão.
+
+
+## Relatórios exportáveis
+
+A área Relatórios disponibiliza arquivos CSV compatíveis com Excel: resumo gerencial, lançamentos detalhados, pendências e divergências, desempenho por fonte e consolidado diário. Os filtros de período e origem são aplicados aos arquivos exportados. Os relatórios usam os registros demonstrativos presentes no frontend; não incluem trilha de auditoria com usuário/data porque esses eventos ainda não são armazenados.
