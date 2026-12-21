@@ -42,11 +42,13 @@ O `vite.config.js` identifica automaticamente o nome do repositório no GitHub A
 src/
 ├── components/
 │   ├── AutomationStrip.jsx
+│   ├── CompaniesAccounts.jsx
 │   ├── CalendarView.jsx
 │   ├── DetailDialog.jsx
 │   ├── ExceptionsList.jsx
 │   ├── FilterBar.jsx
 │   ├── Header.jsx
+│   ├── Login.jsx
 │   ├── Metrics.jsx
 │   ├── Navigation.jsx
 │   ├── SidePanel.jsx
@@ -88,3 +90,16 @@ Referências consultadas para seleção dos indicadores:
 - HighRadius, *23 KPIs for Shared Services*: https://www.highradius.com/resources/ebooks/23-kpis-for-shared-services-from-process-manager-to-strategic-leader/
 - Billtrust, *Measuring Cash Flow Performance across AR Functions*: https://www.billtrust.com/resources/blog/accounts-receivable-performance-targets-by-function
 - ReconFlow, *Reconciliation KPIs for finance and payment teams*: https://www.thereconflow.com/guides/reconciliation-kpis/
+
+## Configurações do workspace
+
+A interface inclui as telas demonstrativas **Empresas e contas** e **Preferências**.
+
+- Empresas: cadastro e edição local dos estabelecimentos.
+- Contas financeiras: cadastro e edição de contas identificadas por instituição, empresa vinculada e últimos quatro dígitos.
+- Fontes de dados: lista Prater, Keeta, iFood, Getnet e Rede, identificadas como não configuradas até a integração real.
+- Preferências: idioma, fuso horário, moeda, formato de data, parâmetros demonstrativos de conciliação e notificações.
+- Login inicial demonstrativo: usuário `teste`, senha `teste`; a sessão permanece ativa na aba do navegador até sair ou fechar a sessão.
+- Desempenho por fonte: tabela no desktop e cartões responsivos em telas estreitas.
+
+Os cadastros e preferências destas telas são locais e temporários. O login também é apenas uma barreira visual demonstrativa: as credenciais estão no código público do frontend e podem ser descobertas ou contornadas. GitHub Pages não oferece autenticação de servidor. Antes de usar dados reais ou abrir acesso a clientes, será necessário implementar autenticação no backend, autorização por usuário/CNPJ e armazenamento seguro. Não inserir senhas reais, tokens ou dados bancários completos nesta versão.

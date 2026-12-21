@@ -235,6 +235,25 @@ function SourceOverview({ records }) {
           </tbody>
         </table>
       </div>
+      <div className="source-kpi-cards">
+        {sourceRows.map((row) => (
+          <article className="source-kpi-mobile-card" key={row.source}>
+            <div className="source-kpi-mobile-head">
+              <span className="source-kpi-name"><i style={{ background: SOURCE_COLORS[row.source] }} />{row.source}</span>
+              <small>{row.count} {row.count === 1 ? 'lançamento' : 'lançamentos'}</small>
+            </div>
+            <div className="source-kpi-mobile-coverage">
+              <div><span>Cobertura financeira</span><strong>{formatPercent(row.coverage)}</strong></div>
+              <span className="source-kpi-mobile-track"><i style={{ width: `${Math.min(100, row.coverage)}%`, background: SOURCE_COLORS[row.source] }} /></span>
+            </div>
+            <div className="source-kpi-mobile-stats">
+              <div><small>Valor previsto</small><strong>{formatBRL(row.expected)}</strong></div>
+              <div><small>Identificado</small><strong>{formatBRL(row.identified)}</strong></div>
+              <div className="open"><small>Em aberto</small><strong>{formatBRL(row.open)}</strong></div>
+            </div>
+          </article>
+        ))}
+      </div>
       <p className="source-kpi-note">A cobertura por fonte é calculada pelo valor identificado dividido pelo valor previsto daquela origem.</p>
     </section>
   );

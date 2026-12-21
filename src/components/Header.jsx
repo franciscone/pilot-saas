@@ -1,4 +1,4 @@
-export default function Header() {
+export default function Header({ onLogout }) {
   return (
     <header className="topbar">
       <div className="brand">
@@ -8,8 +8,8 @@ export default function Header() {
       <div className="top-context">Painel financeiro</div>
       <div className="top-right">
         <span className="env">AMBIENTE DEMONSTRATIVO</span>
-        <span>Ajuda</span>
-        <div className="avatar" aria-label="Usuário Matheus Franciscone">MF</div>
+        <button className="top-logout" type="button" onClick={onLogout}>Sair <span aria-hidden="true">↗</span></button>
+        <div className="avatar" aria-label="Usuário demonstrativo">TE</div>
       </div>
     </header>
   );

@@ -10,6 +10,9 @@ import { AllTransactionsTable } from './components/TransactionsTable';
 import { SidePanel } from './components/SidePanel';
 import DetailDialog from './components/DetailDialog';
 import OverviewDashboard from './components/OverviewDashboard';
+import CompaniesAccounts from './components/CompaniesAccounts';
+import Preferences from './components/Preferences';
+import Login from './components/Login';
 import { initialRecords } from './data/records';
 import { formatDateTime, getTotals, isException } from './utils/format';
 
@@ -48,6 +51,13 @@ function exportCsv(records) {
 }
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.sessionStorage.getItem('concilia-demo-auth') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [records, setRecords] = useState(initialRecords);
   const [currentPage, setCurrentPage] = useState('overview');
   const [tab, setTab] = useState('calendar');
@@ -136,6 +146,19 @@ export default function App() {
   };
   const closeDetails = () => setSelectedRecordId(null);
 
+  const handleDemoLogin = () => {
+    try { window.sessionStorage.setItem('concilia-demo-auth', '1'); } catch { /* Sessão apenas em memória se storage estiver indisponível. */ }
+    setIsAuthenticated(true);
+    setCurrentPage('overview');
+  };
+
+  const handleLogout = () => {
+    try { window.sessionStorage.removeItem('concilia-demo-auth'); } catch { /* Sem armazenamento persistente. */ }
+    setIsAuthenticated(false);
+    setCurrentPage('overview');
+    setSelectedRecordId(null);
+  };
+
   const markReviewed = (recordId) => {
     setRecords((current) => current.map((record) =>
       record.id === recordId ? { ...record, reviewed: true } : record,
@@ -152,9 +175,11 @@ export default function App() {
       ? `${visibleRecords.length} lançamentos`
       : `${pendingRecords.length} ${pendingRecords.length === 1 ? 'exceção' : 'exceções'}`;
 
+  if (!isAuthenticated) return <Login onLogin={handleDemoLogin} />;
+
   return (
     <div className="app">
-      <Header />
+      <Header onLogout={handleLogout} />
       <div className="layout">
         <Sidebar currentPage={currentPage} onNavigate={navigateTo} />
         <main className="main">
@@ -176,7 +201,7 @@ export default function App() {
                 onExport={() => exportCsv(records)}
               />
             </>
-          ) : (
+          ) : currentPage === 'conciliation' ? (
             <>
               <div className="page-head">
                 <div>
@@ -191,7 +216,6 @@ export default function App() {
               </div>
 
               <AutomationStrip lastSync={lastSync} onSync={simulateSync} />
-
               <FilterBar
                 company={company}
                 onCompanyChange={setCompany}
@@ -202,9 +226,7 @@ export default function App() {
                 onApply={applyFilters}
                 onReset={resetFilters}
               />
-
               <Metrics totals={totals} pendingCount={pendingRecords.length} />
-
               <div className="section-top">
                 <div className="tabs" role="tablist" aria-label="Visualizações da conciliação">
                   <button className={`tab ${tab === 'calendar' ? 'active' : ''}`} type="button" role="tab" aria-selected={tab === 'calendar'} onClick={() => setTab('calendar')}>Calendário</button>
@@ -215,26 +237,20 @@ export default function App() {
                 </div>
                 <div className="result-count">{resultCount}</div>
               </div>
-
               <div className="workspace">
                 <section className="days" aria-live="polite">
-                  {tab === 'calendar' && (
-                    <CalendarView
-                      records={visibleRecords}
-                      month={calendarMonth}
-                      selectedDate={selectedDate}
-                      onSelectDate={setSelectedDate}
-                      onChangeMonth={changeCalendarMonth}
-                      onDetails={openDetails}
-                    />
-                  )}
+                  {tab === 'calendar' && <CalendarView records={visibleRecords} month={calendarMonth} selectedDate={selectedDate} onSelectDate={setSelectedDate} onChangeMonth={changeCalendarMonth} onDetails={openDetails} />}
                   {tab === 'exceptions' && <ExceptionsList records={visibleRecords} onDetails={openDetails} />}
                   {tab === 'all' && <AllTransactionsTable records={visibleRecords} onDetails={openDetails} />}
                 </section>
                 <SidePanel activity={activity} />
               </div>
             </>
-          )}
+          ) : currentPage === 'companies' ? (
+            <CompaniesAccounts onToast={setToast} />
+          ) : currentPage === 'preferences' ? (
+            <Preferences onToast={setToast} />
+          ) : null}
 
           <div className="footer">CONCILIA · MÓDULO DE CONCILIAÇÃO · Dados demonstrativos.</div>
         </main>

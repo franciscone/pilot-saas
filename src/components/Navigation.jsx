@@ -6,8 +6,8 @@ const workspaceLinks = [
 ];
 
 const configurationLinks = [
-  { glyph: '▦', label: 'Empresas e contas', disabled: true },
-  { glyph: '⚙', label: 'Preferências', disabled: true },
+  { glyph: '▦', label: 'Empresas e contas', page: 'companies' },
+  { glyph: '⚙', label: 'Preferências', page: 'preferences' },
 ];
 
 function NavLink({ glyph, label, active = false, disabled = false, onClick }) {
@@ -40,7 +40,7 @@ export function Sidebar({ currentPage, onNavigate }) {
         />
       ))}
       <div className="nav-caption" style={{ marginTop: 23 }}>CONFIGURAÇÃO</div>
-      {configurationLinks.map((item) => <NavLink key={item.label} {...item} />)}
+      {configurationLinks.map((item) => <NavLink key={item.label} {...item} active={item.page === currentPage} onClick={() => onNavigate(item.page)} />)}
       <div className="sidebar-bottom">Concilia · React 0.2<br />Módulo de conciliação ativo</div>
     </aside>
   );
@@ -50,8 +50,8 @@ export function MobileNavigation({ currentPage, onNavigate }) {
   const links = [
     { glyph: '⌂', label: 'Início', page: 'overview' },
     { glyph: '⇄', label: 'Conciliação', page: 'conciliation' },
-    { glyph: '▤', label: 'Movimentos', disabled: true },
-    { glyph: '▧', label: 'Relatórios', disabled: true },
+    { glyph: '▦', label: 'Empresas', page: 'companies' },
+    { glyph: '⚙', label: 'Preferências', page: 'preferences' },
   ];
   return (
     <nav className="mobile-nav" aria-label="Navegação principal">
